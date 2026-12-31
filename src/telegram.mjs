@@ -8,7 +8,8 @@ const linha = (i) => `• <a href="${esc(i.link)}">${esc(i.produto)}</a>\n   <b>
 function agrupar(itens) {
   const grupos = new Map();
   for (const i of itens) {
-    const k = [i.site, i.produto, i.preco].join('|');
+    const nome = i.produto.replace(/(\d{6,})\s+\d{2}$/, '$1'); // "código + tamanho" no fim do nome
+    const k = [i.site, nome, i.preco].join('|');
     if (grupos.has(k)) grupos.get(k).opcoes++;
     else grupos.set(k, { ...i, opcoes: 1 });
   }
@@ -16,14 +17,16 @@ function agrupar(itens) {
 }
 
 export function montarMensagens(estado, erros, config, quando) {
-  const todos = Object.values(estado);
+  const todos = Object.values(estado).filter((i) => !i.ausenteDesde);
   const porPreco = (a, b) => a.preco - b.preco;
   const baratos = todos.filter((i) => i.preco <= config.precoMaximo).sort(porPreco);
   const novos = agrupar(baratos.filter((i) => !i.avisado));
   const outras = agrupar(todos.filter((i) => i.preco > config.precoMaximo && !i.avisado)
     .sort((a, b) => b.desconto - a.desconto)).slice(0, config.maximoOutrasPorAviso);
   const blocos = [`👟 <b>Tênis de corrida</b> · ${esc(quando)}`];
-  if (novos.length) blocos.push(`🔥 <b>Novidades até ${reais(config.precoMaximo)}</b>`, ...novos.map(linha));
+  if (novos.length) blocos.push(`🔥 <b>Novidades até ${reais(config.precoMaximo)}</b>`, ...novos.slice(0, config.maximoNovidadesPorAviso).map(linha));
+  const resto = novos.length - config.maximoNovidadesPorAviso;
+  if (resto > 0) blocos.push(`… e mais ${resto} na planilha.`);
   if (outras.length) blocos.push('🏷️ <b>Outras promoções</b>', ...outras.map(linha));
   if (!novos.length && !outras.length) {
     blocos.push('Nenhuma promoção nova nesta hora.');

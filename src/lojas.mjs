@@ -72,7 +72,7 @@ async function consultarLoja(loja, config) {
       modelos.map((m) => ({ marca, termo: `${marca} ${m}`.toLowerCase() })));
   const achados = new Map();
   const erros = [];
-  for (const { marca, termo, filtro } of consultas) {
+  const consultar = async ({ marca, termo, filtro }) => {
     try {
       for (const p of await buscar(loja.host, termo, filtro)) {
         if (!(p.brand || '').toLowerCase().includes(marca.toLowerCase())) continue;
@@ -82,10 +82,14 @@ async function consultarLoja(loja, config) {
       }
     } catch (e) { erros.push(e.message); }
     await pausa(300);
-  }
+  };
+  // Duas consultas por vez em cada loja: mais rápido, sem sobrecarregar.
+  await Promise.all([0, 1].map(async () => {
+    while (consultas.length) await consultar(consultas.shift());
+  }));
   return { site: loja.site, itens: [...achados.values()], erros };
 }
 
-// Lojas em paralelo; dentro de cada loja, uma consulta por vez.
+// Lojas em paralelo; dentro de cada loja, no máximo duas consultas por vez.
 export const consultarTodas = (config) =>
   Promise.all([...config.lojasOficiais, ...config.lojasMultimarcas].map((l) => consultarLoja(l, config)));

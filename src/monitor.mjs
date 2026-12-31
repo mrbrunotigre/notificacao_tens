@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { consultarTodas } from './lojas.mjs';
+import { consultarMarketplaces } from './marketplaces.mjs';
 import { atualizarEstado } from './estado.mjs';
 import { acrescentar } from './planilha.mjs';
 import { montarMensagens, enviar } from './telegram.mjs';
@@ -12,7 +13,7 @@ const anterior = await readFile(ESTADO, 'utf8').then(JSON.parse, (e) => {
   throw e;
 });
 
-const resultados = await consultarTodas(config);
+const resultados = (await Promise.all([consultarTodas(config), consultarMarketplaces(config)])).flat();
 const erros = resultados.flatMap((r) => r.erros);
 for (const r of resultados) console.log(`${r.site}: ${r.itens.length} tênis, ${r.erros.length} falha(s)`);
 erros.forEach((e) => console.warn('Falha:', e));
@@ -37,6 +38,6 @@ if (process.env.SIMULAR) {
   if (!token || !chat) throw new Error('Configure os secrets TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.');
   await enviar(mensagens, token, chat);
 }
-for (const i of Object.values(estado)) i.avisado = true;
+for (const i of Object.values(estado)) if (!i.ausenteDesde) i.avisado = true;
 await salvar();
 if (resultados.every((r) => r.erros.length && !r.itens.length)) throw new Error('Nenhuma loja respondeu.');
