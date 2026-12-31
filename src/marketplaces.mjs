@@ -109,8 +109,11 @@ async function consultarFonte(fonte, config) {
 }
 
 export async function consultarMarketplaces(config) {
-  const r = await Promise.all(FONTES.map((f) => consultarFonte(f, config)));
+  const ativas = FONTES.filter((f) => !config.fontesDesativadas?.includes(f.nome));
+  const r = await Promise.all(ativas.map((f) => consultarFonte(f, config)));
   // Evita repetir, pelo Buscapé, o que já foi lido direto na Amazon.
-  if (r[0].itens.length) r[2].itens = r[2].itens.filter((i) => !i.site.startsWith('Amazon'));
+  const amazon = r.find((f) => f.site === 'Amazon');
+  const buscape = r.find((f) => f.site === 'Buscapé');
+  if (amazon?.itens.length && buscape) buscape.itens = buscape.itens.filter((i) => !i.site.startsWith('Amazon'));
   return r;
 }

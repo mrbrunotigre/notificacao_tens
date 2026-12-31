@@ -5,6 +5,7 @@
   "maximoOutrasPorAviso": 10,
   "quedaMinimaParaAvisar": 2,
   "horasParaEsquecer": 72,
+  "fontesDesativadas": ["Pelando"],
   "excluirNome": "infantil|kids|juvenil|j[úu]nior|\\bmenin[oa]s?\\b|beb[êe]|\\bmeias?\\b|response cl|pegasus 2005|prophecy|mujin|rider 10\\b|adistar control|casual",
   "marcas": {
     "Olympikus": ["corre", "voa", "veloz", "marte", "pride", "challenger", "swift", "pluma"],
