@@ -32,7 +32,7 @@ console.log(`Novas linhas na planilha: ${paraPlanilha.length}`);
 
 const mensagens = montarMensagens(estado, erros, config, `${data} ${horario}`);
 if (process.env.SIMULAR) {
-  console.log(mensagens.join('\n-----\n'));
+  console.log(mensagens.map((m) => (m.foto ? `[foto ${m.foto}]\n` : '') + m.texto).join('\n-----\n'));
 } else {
   const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat } = process.env;
   if (!token || !chat) throw new Error('Configure os secrets TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.');

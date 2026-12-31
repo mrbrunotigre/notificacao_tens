@@ -17,7 +17,7 @@ test('Buscapé: identifica a loja e ignora outras categorias', () => {
   assert.equal(r.length, 1); assert.equal(r[0].site, 'Magazine Luiza (via Buscapé)');
 });
 test('Pelando: só ofertas ativas e recentes', () => {
-  const c = (inativa, idade) => `<h3 class="t"><a href="https://www.pelando.com.br/d/a" data-deal-id="1" data-inactive="${inativa}">Tênis Nike Revolution</a></h3><use href="#Clock"></use></svg></i>${idade}</div><span>| Vendido por </span><a href="/x">Mercado Livre</a><small>R$</small>1.189,50</span>`;
+  const c = (inativa, idade) => `<h3 class="t"><a href="https://www.pelando.com.br/d/a" data-deal-id="1" data-inactive="${inativa}">Tênis Nike Revolution Masculino</a></h3><use href="#Clock"></use></svg></i>${idade}</div><span>| Vendido por </span><a href="/x">Mercado Livre</a><small>R$</small>1.189,50</span>`;
   const r = lerPelando(c('false', '2 dias') + c('true', '2 dias') + c('false', '8 dias') + c('false', '3 horas') + c('false', '2 meses'));
   assert.deepEqual(r.map((x) => x.valida), [true, false, false, true, false]);
   assert.equal(r[0].preco, 1189.5); assert.equal(r[0].site, 'Mercado Livre (via Pelando)');

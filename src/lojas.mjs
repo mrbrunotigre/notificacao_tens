@@ -49,6 +49,16 @@ export function ehTenisDeCorrida(produto, modelos, excluir) {
     || modelos.some((m) => new RegExp(`\\b${m}\\b`, 'i').test(nome));
 }
 
+// Só aceita o que a loja indica como masculino ou unissex. O nome e o link valem mais
+// que a categoria; sem nenhuma indicação de gênero, o produto fica de fora.
+export function ehMasculino(nomeELink, ficha = '') {
+  for (const t of [nomeELink, ficha]) {
+    if (/masculin|unisex|unissex|\bmasc\b|\bhome(m|ns)\b/i.test(t)) return true;
+    if (/feminin|\bfem\b|mulher/i.test(t)) return false;
+  }
+  return false;
+}
+
 export function converter(produto, loja, marca) {
   const oferta = melhorOferta(produto);
   if (!oferta) return null;
@@ -62,12 +72,13 @@ export function converter(produto, loja, marca) {
     precoOriginal: original,
     desconto: Math.round((1 - oferta.Price / original) * 100),
     link: `https://${loja.host}/${produto.linkText}/p`,
+    foto: produto.items[0]?.images?.[0]?.imageUrl,
   };
 }
 
 async function consultarLoja(loja, config) {
   const consultas = loja.marca
-    ? [{ marca: loja.marca, termo: 'tenis corrida', filtro: 'P:[0 TO 600]' }]
+    ? [{ marca: loja.marca, termo: 'tenis corrida', filtro: `P:[0 TO ${config.precoMaximo}]` }]
     : Object.entries(config.marcas).flatMap(([marca, modelos]) =>
       modelos.map((m) => ({ marca, termo: `${marca} ${m}`.toLowerCase() })));
   const achados = new Map();
@@ -77,6 +88,8 @@ async function consultarLoja(loja, config) {
       for (const p of await buscar(loja.host, termo, filtro)) {
         if (!(p.brand || '').toLowerCase().includes(marca.toLowerCase())) continue;
         if (!ehTenisDeCorrida(p, config.marcas[marca], config.excluirNome)) continue;
+        const ficha = [p.categories, p['Gênero'], p['Gêneros']].flat().join(' ');
+        if (!ehMasculino(`${p.productName} ${p.linkText}`, ficha)) continue;
         const item = converter(p, loja, marca);
         if (item) achados.set(item.chave, item);
       }

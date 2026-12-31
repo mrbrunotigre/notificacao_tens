@@ -1,8 +1,7 @@
 {
   "precoMaximo": 300,
-  "descontoMinimoOutras": 30,
-  "maximoNovidadesPorAviso": 40,
-  "maximoOutrasPorAviso": 10,
+  "maximoFotosPorAviso": 10,
+  "maximoNaLista": 30,
   "quedaMinimaParaAvisar": 2,
   "horasParaEsquecer": 72,
   "fontesDesativadas": ["Pelando"],

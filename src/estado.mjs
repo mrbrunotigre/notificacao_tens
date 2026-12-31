@@ -15,9 +15,8 @@ export function atualizarEstado(anterior, resultados, config, agora = Date.now()
   for (const item of resultados.flatMap((r) => r.itens)) {
     const antes = estado[item.chave];
     delete estado[item.chave];
-    const barato = item.preco <= config.precoMaximo;
-    if (!barato && item.desconto < config.descontoMinimoOutras) continue;
-    if (barato && antes?.preco !== item.preco) paraPlanilha.push(item);
+    if (item.preco > config.precoMaximo) continue;
+    if (antes?.preco !== item.preco) paraPlanilha.push(item);
     // Só avisa de novo se o preço cair de verdade; centavos e aumentos ficam só na planilha.
     const caiu = antes && item.preco <= antes.preco * (1 - config.quedaMinimaParaAvisar / 100);
     const { chave, ...dados } = item;
