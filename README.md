@@ -1,6 +1,6 @@
 # Monitor de tênis de corrida
 
-De hora em hora, procura promoções de até R$ 300,00 em tênis de corrida masculinos (inclui unissex) Olympikus, Fila, Adidas, Mizuno e Nike e avisa no Telegram.
+Quando executado manualmente (Actions → Monitor de tênis → Run workflow), procura promoções de até R$ 300,00 em tênis de corrida masculinos (inclui unissex) Olympikus, Fila, Adidas, Mizuno e Nike e avisa no Telegram.
 
 - **Avisos:** as 10 novidades mais baratas chegam com foto; as demais, em lista (ajuste em `config.json`).
 - **Histórico:** `dados/historico.xlsx` recebe uma linha quando um tênis de até R$ 300,00 aparece, muda de preço ou volta depois de 3 dias fora.
