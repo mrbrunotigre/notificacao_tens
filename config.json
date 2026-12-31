@@ -1,0 +1,22 @@
+{
+  "precoMaximo": 300,
+  "descontoMinimoOutras": 30,
+  "maximoOutrasPorAviso": 10,
+  "excluirNome": "infantil|kids|\\bmeias?\\b|response cl|pegasus 2005|prophecy|mujin|rider 10\\b|casual",
+  "marcas": {
+    "Olympikus": ["corre"],
+    "Fila": ["racer", "float"],
+    "Adidas": ["runfalcon", "duramo", "galaxy", "response", "adizero", "adistar", "pureboost", "ultraboost", "supernova", "boost run", "tracefinder"],
+    "Mizuno": ["wave"],
+    "Nike": ["revolution", "downshifter", "pegasus", "winflo", "run defy"]
+  },
+  "lojasOficiais": [
+    { "site": "Olympikus", "host": "www.olympikus.com.br", "marca": "Olympikus" },
+    { "site": "Mizuno", "host": "www.mizuno.com.br", "marca": "Mizuno" }
+  ],
+  "lojasMultimarcas": [
+    { "site": "Artwalk", "host": "www.artwalk.com.br" },
+    { "site": "Authentic Feet", "host": "www.authenticfeet.com.br" },
+    { "site": "Clóvis Calçados", "host": "www.clovis.com.br" }
+  ]
+}
